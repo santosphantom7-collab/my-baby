@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shay 🕷️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(to top,#000000,#0d1b2a);
+height:100vh;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* skyline */
+.skyline{
+position:absolute;
+bottom:0;
+width:100%;
+height:200px;
+background:linear-gradient(to top,#111,#000);
+}
+
+/* spider swinging */
+.spiderman{
+position:absolute;
+top:-120px;
+left:50%;
+font-size:60px;
+animation:swing 4s infinite ease-in-out;
+}
+
+.web{
+position:absolute;
+top:0;
+left:50%;
+width:2px;
+height:150px;
+background:white;
+}
+
+@keyframes swing{
+0%{transform:translateX(-50%) rotate(-25deg);}
+50%{transform:translateX(-50%) rotate(25deg);}
+100%{transform:translateX(-50%) rotate(-25deg);}
+}
+
+/* button */
+button{
+margin-top:40vh;
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:red;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px red;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* message box */
+.message{
+opacity:0;
+max-width:600px;
+margin:auto;
+margin-top:30px;
+background:rgba(0,0,0,0.6);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 30px red;
+transition:1s;
+}
+
+.show{
+opacity:1;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+color:red;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-800px); opacity:0;}
+}
+
+footer{
+margin-top:20px;
+font-style:italic;
+color:#ff4d4d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="web"></div>
+<div class="spiderman">🕷️</div>
+
+<button onclick="shootWeb()">🕸️ Shoot Web</button>
+
+<div id="msg" class="message">
+
+<h2>Hey Shay</h2>
+
+<p>
+I know things might feel a little chaotic right now,
+and I'm really sorry if I turned your life upside down.
+</p>
+
+<p>
+The truth is... I'm still just a boy who loves too hard
+and gets attached too quickly.
+</p>
+
+<p>
+But that's only because you mean the world to me.
+You came into my life and somehow became
+one of the most important people in it.
+</p>
+
+<p>
+I never meant to overwhelm you —
+I just care about you more than I know how to explain.
+</p>
+
+<p>
+No matter what happens,
+I just want you to know that you mean everything to me.
+</p>
+
+<footer>
+From your Spider-Man 🕷️
+</footer>
+
+</div>
+
+<div class="skyline"></div>
+
+<script>
+
+function shootWeb(){
+document.getElementById("msg").classList.add("show");
+createHearts();
+}
+
+function createHearts(){
+for(let i=0;i<30;i++){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.top="100%";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},7000);
+}
+}
+
+</script>
+
+</body>
+</html>
